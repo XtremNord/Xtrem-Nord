@@ -74,7 +74,11 @@ $('authForm').onsubmit=async e=>{
 };
 $('signupBtn').onclick=async()=>{
   $('authMsg').textContent='Création du compte…';
-  const {error}=await supabaseClient.auth.signUp({email:$('email').value,password:$('password').value});
+  const {error}=await supabaseClient.auth.signUp({
+    email:$('email').value,
+    password:$('password').value,
+    options:{emailRedirectTo:window.location.origin}
+  });
   $('authMsg').textContent=error?error.message:'Compte créé. Vérifie ta boîte mail pour confirmer ton adresse.';
 };
 $('logoutBtn').onclick=async()=>{await supabaseClient.auth.signOut();await refreshSession();};
